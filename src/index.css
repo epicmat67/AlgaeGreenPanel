@@ -8,16 +8,16 @@
 
 @layer base {
   html {
-    background-color: #050B09;
-    color: #F4FFF8;
+    background-color: #F8FAF9;
+    color: #0A0F0D;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
-    background-color: #050B09;
-    color: #F4FFF8;
+    background-color: #F8FAF9;
+    color: #0A0F0D;
     overflow-x: clip;
   }
 

@@ -1,109 +1,113 @@
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Home, Microscope, Box, Cpu, Users } from 'lucide-react';
 
-const NAV_LINKS = [
-  { label: 'Overview', href: '#overview' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Bio-Lab', href: '#interactive-lab' },
-  { label: 'Dashboard', href: '#dashboard' },
-  { label: 'Team', href: '#team' },
+export type BookPageId = 'home' | 'biology' | 'model' | 'tech' | 'team';
+
+export const BOOK_PAGES: {
+  id: BookPageId;
+  label: string;
+  shortLabel: string;
+  chapter: string;
+}[] = [
+  { id: 'home', label: 'Home', shortLabel: 'Home', chapter: 'Page 1 · Overview' },
+  { id: 'biology', label: 'Biology', shortLabel: 'Biology', chapter: 'Page 2 · Microalgae & Loop' },
+  { id: 'model', label: 'Our Model', shortLabel: 'Model', chapter: 'Page 3 · Prototype 04' },
+  { id: 'tech', label: 'Tech Lab', shortLabel: 'Tech Lab', chapter: 'Page 4 · Sensors & Lab' },
+  { id: 'team', label: 'Team', shortLabel: 'Team', chapter: 'Page 5 · Minds & Vision' },
 ];
 
 interface NavbarProps {
-  onOpenQuickJump?: () => void;
+  activePage: BookPageId;
+  onSelectPage: (page: BookPageId) => void;
 }
 
-export default function Navbar({ onOpenQuickJump }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const handleLinkClick = () => {
-    setMobileOpen(false);
+export default function Navbar({ activePage, onSelectPage }: NavbarProps) {
+  const iconFor = (id: BookPageId) => {
+    if (id === 'home') return Home;
+    if (id === 'biology') return Microscope;
+    if (id === 'model') return Box;
+    if (id === 'tech') return Cpu;
+    return Users;
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#163125] bg-[#050B09]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6">
-        <a
-          href="#hero"
-          className="font-display text-lg font-semibold tracking-tight text-[#F4FFF8] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#39FF88]"
-        >
-          Algae Green Panel
-        </a>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-[#A0B3A8]"
-        >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#F4FFF8] after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#39FF88] after:transition-all after:duration-200 hover:after:w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#39FF88]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3 shrink-0">
-          {onOpenQuickJump ? (
-            <button
-              type="button"
-              onClick={onOpenQuickJump}
-              className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#39FF88] px-4 py-2 text-xs font-semibold text-[#050B09] whitespace-nowrap shrink-0 transition-colors hover:bg-[#00C878] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39FF88]"
-            >
-              Quick Jump (Ctrl+K)
-            </button>
-          ) : (
-            <a
-              href="#how-it-works"
-              className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#39FF88] px-4 py-2 text-xs font-semibold text-[#050B09] whitespace-nowrap shrink-0 transition-colors hover:bg-[#00C878] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39FF88]"
-            >
-              Explore Prototype
-            </a>
-          )}
-
+    <>
+      {/* Top Bar Contract: 3 clean zones on crisp high-contrast white */}
+      <header className="sticky top-0 z-30 border-b border-[#DCE5E0] bg-white/92 backdrop-blur-md">
+        <div className="mx-auto flex h-12 max-w-[1200px] items-center justify-between gap-4 px-4 sm:h-16 sm:gap-8 sm:px-6">
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1B3A2C] bg-[#09251B]/50 text-[#F4FFF8] md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39FF88]"
+            onClick={() => onSelectPage('home')}
+            className="font-display text-base font-bold tracking-tight text-[#0A0F0D] whitespace-nowrap shrink-0 sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#059669]"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            Algae Green Panel
           </button>
-        </div>
-      </div>
 
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="border-t border-[#163125] bg-[#050B09] px-4 py-4 md:hidden"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={handleLinkClick}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#A0B3A8] transition-colors hover:bg-[#09251B] hover:text-[#F4FFF8]"
-              >
-                {link.label}
-              </a>
-            ))}
+          {/* Desktop Tab Switcher */}
+          <nav
+            aria-label="Primary book page navigation"
+            className="hidden md:flex items-center gap-2 text-sm font-medium"
+          >
+            {BOOK_PAGES.map((page) => {
+              const isActive = activePage === page.id;
+              return (
+                <button
+                  key={page.id}
+                  type="button"
+                  onClick={() => onSelectPage(page.id)}
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                    isActive
+                      ? 'bg-[#0A0F0D] text-white'
+                      : 'text-[#3D4F46] hover:bg-[#EDF3F0] hover:text-[#0A0F0D]'
+                  }`}
+                >
+                  {page.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Direct View Our Model CTA */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => {
-                handleLinkClick();
-                onOpenQuickJump?.();
-              }}
-              className="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-[#39FF88] px-4 text-sm font-semibold text-[#050B09]"
+              onClick={() => onSelectPage('model')}
+              className="inline-flex min-h-[36px] items-center justify-center rounded-lg bg-[#00C878] px-3.5 py-1.5 text-xs font-bold text-[#050B09] whitespace-nowrap shrink-0 transition-colors hover:bg-[#059669] hover:text-white sm:min-h-[40px] sm:px-4 sm:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0F0D]"
             >
-              Quick Jump
+              View Our Model
             </button>
           </div>
-        </nav>
-      )}
-    </header>
+        </div>
+      </header>
+
+      {/* Mobile Fixed Bottom Tab Bar (Thumb-Zone Navigation, <= 15% cap paired with 48px header) */}
+      <nav
+        aria-label="Mobile bottom page tabs"
+        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#DCE5E0] bg-white/95 backdrop-blur-md md:hidden"
+      >
+        <div className="grid h-14 grid-cols-5 items-center">
+          {BOOK_PAGES.map((page) => {
+            const Icon = iconFor(page.id);
+            const isActive = activePage === page.id;
+            return (
+              <button
+                key={page.id}
+                type="button"
+                onClick={() => onSelectPage(page.id)}
+                className={`flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors ${
+                  isActive ? 'text-[#059669]' : 'text-[#52655C]'
+                }`}
+              >
+                <Icon
+                  className={`h-5 w-5 ${isActive ? 'stroke-[2.4]' : 'stroke-[1.75]'}`}
+                />
+                <span className="text-[10px] font-semibold tracking-tight leading-none">
+                  {page.shortLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 }

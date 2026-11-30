@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { CheckCircle2, XCircle, RotateCcw, Search, X } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle2, XCircle, RotateCcw } from 'lucide-react';
 
 interface QuizQuestion {
   question: string;
@@ -66,129 +66,6 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
 ];
 
-const JUMP_SECTIONS = [
-  { label: 'Hero & 3D Reactor Preview', href: '#hero' },
-  { label: '01 · Project Overview', href: '#overview' },
-  { label: '02 · The Urban Problem', href: '#problem' },
-  { label: '03 · Microalgae Microscope', href: '#microalgae' },
-  { label: '04 · Interactive Prototype Schematic', href: '#how-it-works' },
-  { label: '05 · Continuous Water Loop', href: '#water-loop' },
-  { label: '06 · Photosynthesis Equation', href: '#photosynthesis' },
-  { label: '07 · Smart Sensor Technology', href: '#sensors' },
-  { label: '08 · Simulated Monitoring Dashboard', href: '#dashboard' },
-  { label: '09 · Interactive Bio-Engineering Lab', href: '#interactive-lab' },
-  { label: '10 · Real-World Applications & Vision', href: '#applications' },
-  { label: '11 · Bio-Engineering Knowledge Quiz', href: '#quiz' },
-  { label: '12 · Meet the Team', href: '#team' },
-  { label: '13 · Development Journey', href: '#journey' },
-];
-
-export function ScrollProgressAndRail() {
-  const [scrollPct, setScrollPct] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const total = doc.scrollHeight - doc.clientHeight;
-      if (total > 0) {
-        setScrollPct(Math.min(100, Math.round((window.scrollY / total) * 100)));
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed top-16 right-0 left-0 z-30 h-[2px] bg-transparent"
-    >
-      <div
-        className="h-full bg-[#39FF88] transition-[width] duration-75"
-        style={{ width: `${scrollPct}%` }}
-      />
-    </div>
-  );
-}
-
-export function QuickJumpPalette({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
-  const [query, setQuery] = useState('');
-
-  useEffect(() => {
-    if (!open) setQuery('');
-  }, [open]);
-
-  if (!open) return null;
-
-  const filtered = JUMP_SECTIONS.filter((s) =>
-    s.label.toLowerCase().includes(query.toLowerCase())
-  );
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Quick section navigator"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-24 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-[#22523B] bg-[#08130F] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center gap-3 border-b border-[#163628] px-4 py-3">
-          <Search className="h-4 w-4 text-[#39FF88]" />
-          <input
-            type="text"
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to any section or interactive tool..."
-            className="w-full bg-transparent text-sm text-[#F4FFF8] placeholder:text-[#A0B3A8] focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close quick jump"
-            className="rounded p-1 text-[#A0B3A8] hover:text-[#F4FFF8]"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="max-h-72 overflow-y-auto p-2">
-          {filtered.length > 0 ? (
-            filtered.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={onClose}
-                className="flex min-h-[42px] items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#F4FFF8] transition-colors hover:bg-[#09251B] hover:text-[#39FF88]"
-              >
-                <span>{item.label}</span>
-                <span className="font-mono text-[10px] text-[#A0B3A8]">
-                  Go →
-                </span>
-              </a>
-            ))
-          ) : (
-            <p className="p-4 text-center text-xs text-[#A0B3A8]">
-              No matching section found.
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function ScienceQuizSection() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -222,64 +99,60 @@ export default function ScienceQuizSection() {
   };
 
   return (
-    <section
-      id="quiz"
-      className="border-b border-[#143326] bg-[#050B09] py-20 sm:py-24"
-    >
+    <section className="border-b border-[#DCE5E0] bg-[#F8FAF9] py-10 sm:py-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium tracking-wider text-[#39FF88]">
-              11 · Interactive Knowledge Check
+            <p className="text-xs font-semibold tracking-wider text-[#059669]">
+              10 · Interactive Knowledge Check
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4FFF8] sm:text-4xl">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0A0F0D] sm:text-4xl">
               Test Your Bio-Engineering Understanding
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#A0B3A8] sm:text-base">
-              Quickly review the key scientific and engineering principles
-              behind microalgae photosynthesis, fluid mixing, and smart sensor
-              monitoring.
+            <p className="mt-3 text-sm leading-relaxed text-[#3D4F46] sm:text-base">
+              Review key principles behind microalgae photosynthesis, fluid
+              mixing, and smart Arduino sensing.
             </p>
-            <div className="mt-6 flex items-center gap-6 border-t border-[#143326] pt-4 text-xs font-mono">
+            <div className="mt-5 flex items-center gap-6 border-t border-[#DCE5E0] pt-4 text-xs font-mono">
               <div>
-                <span className="text-[#A0B3A8]">Progress: </span>
-                <span className="text-[#39FF88] tabular-nums">
+                <span className="text-[#52655C]">Progress: </span>
+                <span className="font-bold text-[#059669] tabular-nums">
                   {finished ? QUIZ_QUESTIONS.length : currentIdx + 1} / {QUIZ_QUESTIONS.length}
                 </span>
               </div>
               <div>
-                <span className="text-[#A0B3A8]">Score: </span>
-                <span className="text-[#F4FFF8] tabular-nums">
+                <span className="text-[#52655C]">Score: </span>
+                <span className="font-bold text-[#0A0F0D] tabular-nums">
                   {score} / {QUIZ_QUESTIONS.length}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#163628] bg-[#08130F] p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-2xl border border-[#DCE5E0] bg-white p-5 sm:p-7 lg:col-span-7">
             {!finished ? (
               <div>
-                <p className="font-mono text-xs text-[#39FF88]">
+                <p className="font-mono text-xs font-bold text-[#059669]">
                   Question 0{currentIdx + 1}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#F4FFF8]">
+                <h3 className="mt-1.5 font-display text-lg font-bold text-[#0A0F0D] sm:text-xl">
                   {currentQ.question}
                 </h3>
 
-                <div className="mt-5 space-y-2.5">
+                <div className="mt-4 space-y-2">
                   {currentQ.options.map((opt, idx) => {
                     const isPicked = selectedOption === idx;
                     const isCorrect = idx === currentQ.correctIndex;
                     const showResult = selectedOption !== null;
 
                     let styleClass =
-                      'border-[#163628] bg-[#050B09] text-[#F4FFF8] hover:border-[#39FF88]/50';
+                      'border-[#DCE5E0] bg-[#F8FAF9] text-[#0A0F0D] hover:border-[#0A0F0D]';
                     if (showResult && isCorrect) {
                       styleClass =
-                        'border-[#39FF88] bg-[#09251B] text-[#39FF88]';
+                        'border-[#059669] bg-[#ECFDF5] text-[#065F46] font-semibold';
                     } else if (showResult && isPicked && !isCorrect) {
                       styleClass =
-                        'border-rose-500/70 bg-rose-950/30 text-rose-200';
+                        'border-rose-500 bg-rose-50 text-rose-900';
                     }
 
                     return (
@@ -287,14 +160,14 @@ export default function ScienceQuizSection() {
                         key={idx}
                         type="button"
                         onClick={() => handleSelect(idx)}
-                        className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-colors ${styleClass}`}
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-sm transition-colors ${styleClass}`}
                       >
                         <span>{opt}</span>
                         {showResult && isCorrect && (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#39FF88]" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#059669]" />
                         )}
                         {showResult && isPicked && !isCorrect && (
-                          <XCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                          <XCircle className="h-4 w-4 shrink-0 text-rose-600" />
                         )}
                       </button>
                     );
@@ -302,14 +175,14 @@ export default function ScienceQuizSection() {
                 </div>
 
                 {selectedOption !== null && (
-                  <div className="mt-5 rounded-lg border border-[#1B4231] bg-[#050B09] p-4">
-                    <p className="text-xs leading-relaxed text-[#A0B3A8]">
+                  <div className="mt-4 rounded-xl border border-[#DCE5E0] bg-[#F8FAF9] p-4">
+                    <p className="text-xs leading-relaxed text-[#3D4F46]">
                       {currentQ.explanation}
                     </p>
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="mt-4 rounded-lg bg-[#39FF88] px-4 py-2 text-xs font-semibold text-[#050B09] transition-colors hover:bg-[#00C878]"
+                      className="mt-3 min-h-[40px] rounded-xl bg-[#0A0F0D] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#059669]"
                     >
                       {currentIdx + 1 < QUIZ_QUESTIONS.length
                         ? 'Next Question'
@@ -319,22 +192,21 @@ export default function ScienceQuizSection() {
                 )}
               </div>
             ) : (
-              <div className="py-6 text-center">
-                <p className="font-mono text-xs text-[#39FF88]">
+              <div className="py-5 text-center">
+                <p className="font-mono text-xs font-bold text-[#059669]">
                   Knowledge Check Complete
                 </p>
-                <h3 className="mt-2 font-display text-3xl font-semibold text-[#F4FFF8]">
+                <h3 className="mt-2 font-display text-2xl font-bold text-[#0A0F0D] sm:text-3xl">
                   You scored {score} out of {QUIZ_QUESTIONS.length}
                 </h3>
-                <p className="mx-auto mt-3 max-w-md text-sm text-[#A0B3A8]">
-                  Every core subsystem—photosynthesis, hydraulic mixing, and
-                  electronic gas sensing—works together to make this compact
-                  biotech prototype tick.
+                <p className="mx-auto mt-2.5 max-w-md text-sm text-[#3D4F46]">
+                  Every subsystem—photosynthesis, hydraulic mixing, and smart
+                  gas sensing—works together to drive this compact prototype.
                 </p>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#39FF88] px-5 py-2.5 text-xs font-semibold text-[#050B09] transition-colors hover:bg-[#00C878]"
+                  className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0A0F0D] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#059669]"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>Try Quiz Again</span>

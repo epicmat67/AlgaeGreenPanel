@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, ArrowRight, Users } from 'lucide-react';
-import BioVideoBackdrop from './BioVideoBackdrop';
+import { ArrowRight, Box, Microscope, Users } from 'lucide-react';
+import type { BookPageId } from './Navbar';
 
 type GasFocusMode = 'full' | 'co2' | 'o2';
 
-const BUBBLES = Array.from({ length: 18 }, (_, i) => ({
+const BUBBLES = Array.from({ length: 16 }, (_, i) => ({
   id: i,
   left: 16 + ((i * 37) % 68),
   size: 4 + (i % 4) * 2.5,
@@ -13,7 +13,7 @@ const BUBBLES = Array.from({ length: 18 }, (_, i) => ({
   duration: 3.4 + (i % 5) * 0.65,
 }));
 
-const ALGAE_CELLS = Array.from({ length: 24 }, (_, i) => ({
+const ALGAE_CELLS = Array.from({ length: 22 }, (_, i) => ({
   id: i,
   cx: 18 + ((i * 29) % 64),
   cy: 18 + ((i * 41) % 66),
@@ -21,7 +21,11 @@ const ALGAE_CELLS = Array.from({ length: 24 }, (_, i) => ({
   duration: 4.5 + (i % 4),
 }));
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onNavigate: (page: BookPageId) => void;
+}
+
+export default function HeroSection({ onNavigate }: HeroSectionProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [chamberIlluminated, setChamberIlluminated] = useState(true);
@@ -33,7 +37,7 @@ export default function HeroSection() {
     const rect = stageRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -ny * 8, y: nx * 10 });
+    setTilt({ x: -ny * 7, y: nx * 9 });
   };
 
   const handleMouseLeave = () => {
@@ -41,79 +45,90 @@ export default function HeroSection() {
   };
 
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden border-b border-[#143326] bg-[#050B09]"
-    >
-      {/* Photorealistic Lab Backdrop with Cinematic Slow Ken Burns Motion */}
-      {!bgError && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <img
-            src="/src/assets/images/hero_bioreactor_lab_1794930826127.jpg"
-            alt=""
-            referrerPolicy="no-referrer"
-            onError={() => setBgError(true)}
-            className="animate-ken-burns h-full w-full object-cover opacity-35"
-          />
-        </div>
-      )}
-
-      {/* Measured Dark Gradient Scrim for Guaranteed WCAG AA Contrast */}
+    <section className="relative overflow-hidden border-b border-[#DCE5E0] bg-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050B09]/95 via-[#050B09]/82 to-[#050B09]/65"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050B09] via-transparent to-[#050B09]/60"
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(10,15,13,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,15,13,0.04) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
       />
 
-      {/* Real-time Living Fluid & Bubble Canvas Backdrop */}
-      <BioVideoBackdrop intensity="hero" />
-
-      <div className="relative mx-auto grid min-h-[calc(100vh-4rem)] max-w-[1200px] items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
-        {/* Left column: Typography, Interactive 3-Step Strip, & CTAs */}
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
+        {/* Left Column: Crisp Black & White Typography + View Our Model CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6"
         >
-          <p className="text-xs font-medium tracking-wider text-[#39FF88]">
-            Environmental Biotechnology · Vertical Photobioreactor Prototype
+          <p className="text-xs font-semibold tracking-wider text-[#059669]">
+            Environmental Biotechnology · Vertical Photobioreactor
           </p>
 
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-[#F4FFF8] sm:text-5xl lg:text-6xl">
-            Algae Green
-            <span className="mt-1 block text-[#39FF88]">Panel</span>
+          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#0A0F0D] sm:text-5xl lg:text-6xl">
+            Algae Green{' '}
+            <span className="text-[#059669]">Panel</span>
           </h1>
 
-          <p className="mt-4 font-display text-xl font-medium text-[#F4FFF8]/90 sm:text-2xl">
+          <p className="mt-3 font-display text-lg font-semibold text-[#0A0F0D] sm:text-2xl">
             &ldquo;Turning Urban CO₂ into Cleaner Air&rdquo;
           </p>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A0B3A8]">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#3D4F46] sm:text-base">
             An innovative biotechnology and engineering concept exploring how
-            microalgae can utilize carbon dioxide through photosynthesis while
-            producing oxygen and valuable algal biomass.
+            microalgae utilize carbon dioxide through photosynthesis while
+            producing oxygen and algal biomass.
           </p>
 
+          {/* Primary Home CTAs with Dedicated "View Our Model" Button */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('model')}
+              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0A0F0D] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#059669] active:scale-[0.98] sm:flex-initial whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0F0D]"
+            >
+              <Box className="h-4 w-4 text-[#39FF88]" />
+              <span>View Our Model</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('biology')}
+              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#DCE5E0] bg-[#F8FAF9] px-5 py-3 text-sm font-semibold text-[#0A0F0D] transition-colors hover:border-[#0A0F0D] hover:bg-white sm:flex-initial whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]"
+            >
+              <Microscope className="h-4 w-4 text-[#059669]" />
+              <span>Explore Science</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('team')}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#DCE5E0] bg-white px-4 py-3 text-sm font-semibold text-[#0A0F0D] transition-colors hover:border-[#0A0F0D] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]"
+            >
+              <Users className="h-4 w-4 text-[#059669]" />
+              <span>Team</span>
+            </button>
+          </div>
+
           {/* Interactive 3-Step Reactor Sync Strip */}
-          <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-xl border border-[#1B4231] bg-[#081510]/85 p-3 backdrop-blur-sm sm:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-3 sm:grid-cols-3">
             <button
               type="button"
               onClick={() => setGasMode('co2')}
-              className={`rounded-lg border p-3 text-left transition-colors ${
+              className={`rounded-xl border p-3 text-left transition-colors ${
                 gasMode === 'co2'
-                  ? 'border-[#39FF88] bg-[#09251B]'
-                  : 'border-transparent hover:border-[#1E4735]'
+                  ? 'border-[#0A0F0D] bg-white shadow-sm'
+                  : 'border-transparent hover:bg-white'
               }`}
             >
-              <p className="font-mono text-[11px] text-[#39FF88]">01 · Air In</p>
-              <p className="mt-0.5 text-xs font-medium text-[#F4FFF8]">
+              <p className="font-mono text-[11px] font-bold text-[#059669]">
+                01 · Air In
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-[#0A0F0D]">
                 CO₂-rich air enters the illuminated chamber
               </p>
             </button>
@@ -123,216 +138,203 @@ export default function HeroSection() {
                 setGasMode('full');
                 setChamberIlluminated(true);
               }}
-              className={`rounded-lg border p-3 text-left transition-colors ${
+              className={`rounded-xl border p-3 text-left transition-colors ${
                 gasMode === 'full'
-                  ? 'border-[#39FF88] bg-[#09251B]'
-                  : 'border-transparent hover:border-[#1E4735]'
+                  ? 'border-[#0A0F0D] bg-white shadow-sm'
+                  : 'border-transparent hover:bg-white'
               }`}
             >
-              <p className="font-mono text-[11px] text-[#39FF88]">02 · Algae Action</p>
-              <p className="mt-0.5 text-xs font-medium text-[#F4FFF8]">
+              <p className="font-mono text-[11px] font-bold text-[#059669]">
+                02 · Algae Action
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-[#0A0F0D]">
                 Microalgae absorb CO₂ using light energy
               </p>
             </button>
             <button
               type="button"
               onClick={() => setGasMode('o2')}
-              className={`rounded-lg border p-3 text-left transition-colors ${
+              className={`rounded-xl border p-3 text-left transition-colors ${
                 gasMode === 'o2'
-                  ? 'border-[#39FF88] bg-[#09251B]'
-                  : 'border-transparent hover:border-[#1E4735]'
+                  ? 'border-[#0A0F0D] bg-white shadow-sm'
+                  : 'border-transparent hover:bg-white'
               }`}
             >
-              <p className="font-mono text-[11px] text-[#39FF88]">03 · Clean Output</p>
-              <p className="mt-0.5 text-xs font-medium text-[#F4FFF8]">
+              <p className="font-mono text-[11px] font-bold text-[#059669]">
+                03 · Clean Output
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-[#0A0F0D]">
                 Oxygen gas &amp; algal biomass are produced
               </p>
             </button>
           </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#how-it-works"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#39FF88] px-6 py-3 text-sm font-semibold text-[#050B09] transition-transform duration-150 hover:bg-[#00C878] active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39FF88]"
-            >
-              <span>Explore the Technology</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <a
-              href="#team"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#1E4735] bg-[#09251B]/75 px-6 py-3 text-sm font-semibold text-[#F4FFF8] backdrop-blur-sm transition-colors duration-150 hover:border-[#39FF88]/60 hover:bg-[#09251B] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39FF88]"
-            >
-              <Users className="h-4 w-4 text-[#39FF88]" />
-              <span>Meet the Team</span>
-            </a>
-          </div>
         </motion.div>
 
-        {/* Right column: Interactive 3D-Perspective Photobioreactor Showcase */}
+        {/* Right Column: High-Contrast Obsidian 3D Reactor Showcase */}
         <motion.div
           ref={stageRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="relative flex flex-col items-center lg:col-span-6"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
+          className="relative rounded-3xl border border-[#DCE5E0] bg-[#070E0B] p-4 sm:p-6 lg:col-span-6"
         >
-          <div className="mb-4 flex w-full max-w-md flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#A0B3A8]">
-            <div className="flex items-center gap-1 rounded-md border border-[#1C4332] bg-[#09251B]/85 p-0.5">
-              {(['full', 'co2', 'o2'] as GasFocusMode[]).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => setGasMode(mode)}
-                  className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    gasMode === mode
-                      ? 'bg-[#39FF88] text-[#050B09]'
-                      : 'text-[#A0B3A8] hover:text-[#F4FFF8]'
+          {/* Subtle Lab Backdrop inside the Obsidian Showcase Card */}
+          {!bgError && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+            >
+              <img
+                src="/src/assets/images/hero_bioreactor_lab_1794930826127.jpg"
+                alt=""
+                referrerPolicy="no-referrer"
+                onError={() => setBgError(true)}
+                className="animate-ken-burns h-full w-full object-cover opacity-25"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070E0B] via-[#070E0B]/60 to-[#070E0B]/70" />
+            </div>
+          )}
+
+          <div className="relative">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div className="flex items-center gap-1 rounded-lg border border-[#1E3F31] bg-[#0B1712] p-0.5">
+                {(['full', 'co2', 'o2'] as GasFocusMode[]).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setGasMode(mode)}
+                    className={`rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                      gasMode === mode
+                        ? 'bg-[#39FF88] text-[#050B09]'
+                        : 'text-[#C2D4CB] hover:text-white'
+                    }`}
+                  >
+                    {mode === 'full' ? 'Full Cycle' : mode === 'co2' ? 'CO₂ In' : 'O₂ Out'}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setChamberIlluminated((prev) => !prev)}
+                className="rounded-lg border border-[#1E3F31] bg-[#0B1712] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#39FF88]"
+              >
+                {chamberIlluminated ? 'LED: On' : 'LED: Dim'}
+              </button>
+            </div>
+
+            <div
+              className="relative mx-auto w-full max-w-[380px] transition-transform duration-200 ease-out"
+              style={{
+                transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+              }}
+            >
+              <div className="relative mx-auto aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-[#2C6B4F] bg-[#071510]/90 shadow-[0_24px_60px_rgba(0,200,120,0.2)]">
+                {/* Top LED Array */}
+                <div
+                  className={`absolute inset-x-4 top-3 h-2.5 rounded-sm transition-opacity duration-300 ${
+                    chamberIlluminated
+                      ? 'bg-[#F4FFF8] shadow-[0_0_24px_rgba(57,255,136,0.8)] opacity-100'
+                      : 'bg-[#1D3C2E] opacity-40'
+                  }`}
+                />
+                {chamberIlluminated && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-4 top-5 h-52 bg-gradient-to-b from-[#39FF88]/22 via-[#00C878]/8 to-transparent"
+                  />
+                )}
+
+                {/* Left Air Inlet (CO2) */}
+                <div
+                  className={`absolute top-12 left-0 flex items-center gap-2 transition-opacity ${
+                    gasMode === 'o2' ? 'opacity-40' : 'opacity-100'
                   }`}
                 >
-                  {mode === 'full' ? 'Full Cycle' : mode === 'co2' ? 'CO₂ In' : 'O₂ Out'}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setChamberIlluminated((prev) => !prev)}
-              className="rounded-md border border-[#1C4332] bg-[#09251B]/85 px-3 py-1.5 text-xs font-medium text-[#F4FFF8] backdrop-blur-sm transition-colors hover:border-[#39FF88]/60"
-            >
-              {chamberIlluminated ? 'LED Grow Light: On' : 'LED Grow Light: Dim'}
-            </button>
-          </div>
+                  <div className="flex h-11 w-3.5 items-center justify-center rounded-r border border-l-0 border-[#2D5E47] bg-[#0A1E16]">
+                    <span className="h-5 w-0.5 rounded-full bg-white" />
+                  </div>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-white">
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-300" />
+                    <span>CO₂ In →</span>
+                  </div>
+                </div>
 
-          <div
-            className="relative w-full max-w-[440px] transition-transform duration-200 ease-out"
-            style={{
-              transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-            }}
-          >
-            {/* Transparent Photobioreactor Chamber */}
-            <div className="relative mx-auto aspect-[4/4.3] w-full overflow-hidden rounded-xl border border-[#2C6B4F] bg-[#071510]/85 backdrop-blur-md shadow-[0_24px_80px_rgba(0,200,120,0.18)]">
-              {/* Top LED Array + Light Rays */}
-              <div
-                className={`absolute inset-x-4 top-3 h-2.5 rounded-sm transition-opacity duration-300 ${
-                  chamberIlluminated
-                    ? 'bg-[#E9FFF2] shadow-[0_0_24px_rgba(57,255,136,0.75)] opacity-100'
-                    : 'bg-[#1D3C2E] opacity-40'
-                }`}
-              />
-              {chamberIlluminated && (
+                {/* Right O2 Outlet */}
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-4 top-5 h-56 bg-gradient-to-b from-[#39FF88]/22 via-[#00C878]/8 to-transparent transition-opacity duration-300"
-                />
-              )}
-
-              {/* Left Air Inlet (CO2) Port */}
-              <div
-                className={`absolute top-12 left-0 flex items-center gap-2 transition-opacity ${
-                  gasMode === 'o2' ? 'opacity-40' : 'opacity-100'
-                }`}
-              >
-                <div className="flex h-12 w-4 items-center justify-center rounded-r border border-l-0 border-[#2D5E47] bg-[#0A1E16]">
-                  <span className="h-6 w-0.5 rounded-full bg-[#A0B3A8]" />
-                </div>
-                <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#F4FFF8]">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-300" />
-                  <span>CO₂ In →</span>
-                </div>
-              </div>
-
-              {/* Right Exhaust / O2 Outlet Port */}
-              <div
-                className={`absolute top-12 right-0 flex items-center gap-2 transition-opacity ${
-                  gasMode === 'co2' ? 'opacity-40' : 'opacity-100'
-                }`}
-              >
-                <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#39FF88]">
-                  <span>→ O₂ Out</span>
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#39FF88]" />
-                </div>
-                <div className="flex h-12 w-4 items-center justify-center rounded-l border border-r-0 border-[#2D5E47] bg-[#0A1E16]">
-                  <span className="h-6 w-0.5 rounded-full bg-[#39FF88]" />
-                </div>
-              </div>
-
-              {/* Liquid Microalgae Medium */}
-              <div
-                className={`absolute inset-x-3 top-20 bottom-16 overflow-hidden rounded-lg border border-[#39FF88]/25 transition-all duration-500 ${
-                  chamberIlluminated
-                    ? 'bg-gradient-to-b from-[#0C4C30]/85 via-[#073622]/90 to-[#042115]/95'
-                    : 'bg-gradient-to-b from-[#07261A]/85 to-[#04140D]/95'
-                }`}
-              >
-                {ALGAE_CELLS.map((cell) => (
-                  <span
-                    key={cell.id}
-                    aria-hidden="true"
-                    className="animate-float-slow absolute rounded-full bg-[#39FF88]/70"
-                    style={{
-                      left: `${cell.cx}%`,
-                      top: `${cell.cy}%`,
-                      width: `${cell.r * 2}px`,
-                      height: `${cell.r * 2}px`,
-                      animationDuration: `${cell.duration}s`,
-                    }}
-                  />
-                ))}
-
-                {/* Diffuser Air Stone */}
-                <div className="absolute bottom-2 left-1/2 h-3.5 w-16 -translate-x-1/2 rounded-sm border border-[#2D5E47] bg-[#10261D]" />
-
-                {BUBBLES.map((bubble) => (
-                  <span
-                    key={bubble.id}
-                    aria-hidden="true"
-                    className="animate-rise-bubble absolute bottom-5 rounded-full border border-[#F4FFF8]/45 bg-[#39FF88]/25"
-                    style={{
-                      left: `${bubble.left}%`,
-                      width: `${bubble.size}px`,
-                      height: `${bubble.size}px`,
-                      animationDelay: `${bubble.delay}s`,
-                      animationDuration: `${bubble.duration}s`,
-                    }}
-                  />
-                ))}
-              </div>
-
-              {/* Electronic Base Housing */}
-              <div className="absolute inset-x-0 bottom-0 flex h-16 items-center justify-between border-t border-[#1D4031] bg-[#08120E] px-5">
-                <div className="flex items-center gap-3">
-                  <div className="rounded border border-[#1B3A2C] bg-[#050B09] px-2.5 py-1 font-mono text-[11px] text-[#39FF88]">
-                    O₂ Sensor
+                  className={`absolute top-12 right-0 flex items-center gap-2 transition-opacity ${
+                    gasMode === 'co2' ? 'opacity-40' : 'opacity-100'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#39FF88]">
+                    <span>→ O₂ Out</span>
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#39FF88]" />
                   </div>
-                  <div className="rounded border border-[#1B3A2C] bg-[#050B09] px-2.5 py-1 font-mono text-[11px] text-[#A0B3A8]">
-                    CO₂ Sensor
+                  <div className="flex h-11 w-3.5 items-center justify-center rounded-l border border-r-0 border-[#2D5E47] bg-[#0A1E16]">
+                    <span className="h-5 w-0.5 rounded-full bg-[#39FF88]" />
                   </div>
                 </div>
-                <div className="font-mono text-[11px] text-[#A0B3A8]">
-                  Prototype Unit · 13 cm
+
+                {/* Liquid Chamber */}
+                <div
+                  className={`absolute inset-x-3 top-20 bottom-14 overflow-hidden rounded-xl border border-[#39FF88]/30 transition-all duration-500 ${
+                    chamberIlluminated
+                      ? 'bg-gradient-to-b from-[#0E5938]/90 via-[#083F27]/95 to-[#042416]'
+                      : 'bg-gradient-to-b from-[#07261A] to-[#04140D]'
+                  }`}
+                >
+                  {ALGAE_CELLS.map((cell) => (
+                    <span
+                      key={cell.id}
+                      aria-hidden="true"
+                      className="animate-float-slow absolute rounded-full bg-[#39FF88]/75"
+                      style={{
+                        left: `${cell.cx}%`,
+                        top: `${cell.cy}%`,
+                        width: `${cell.r * 2}px`,
+                        height: `${cell.r * 2}px`,
+                        animationDuration: `${cell.duration}s`,
+                      }}
+                    />
+                  ))}
+
+                  <div className="absolute bottom-2 left-1/2 h-3 w-16 -translate-x-1/2 rounded-sm border border-[#2D5E47] bg-[#10261D]" />
+
+                  {BUBBLES.map((bubble) => (
+                    <span
+                      key={bubble.id}
+                      aria-hidden="true"
+                      className="animate-rise-bubble absolute bottom-5 rounded-full border border-white/50 bg-[#39FF88]/25"
+                      style={{
+                        left: `${bubble.left}%`,
+                        width: `${bubble.size}px`,
+                        height: `${bubble.size}px`,
+                        animationDelay: `${bubble.delay}s`,
+                        animationDuration: `${bubble.duration}s`,
+                      }}
+                    />
+                  ))}
+                </div>
+
+                {/* Base Electronics */}
+                <div className="absolute inset-x-0 bottom-0 flex h-14 items-center justify-between border-t border-[#1D4031] bg-[#08120E] px-4">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded border border-[#1B3A2C] bg-[#050B09] px-2 py-1 font-mono text-[10px] text-[#39FF88]">
+                      O₂ Sensor
+                    </span>
+                    <span className="rounded border border-[#1B3A2C] bg-[#050B09] px-2 py-1 font-mono text-[10px] text-white">
+                      CO₂ Sensor
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-[#C2D4CB]">
+                    13 cm Chamber
+                  </span>
                 </div>
               </div>
             </div>
-
-            <p className="mt-3 text-center text-xs text-[#A0B3A8]">
-              Interactive conceptual preview · Move cursor across reactor for 3D perspective
-            </p>
           </div>
         </motion.div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="relative flex justify-center pb-6">
-        <a
-          href="#overview"
-          aria-label="Scroll to Project Overview"
-          className="inline-flex flex-col items-center gap-1.5 text-xs text-[#A0B3A8] transition-colors hover:text-[#39FF88]"
-        >
-          <span>Scroll to explore</span>
-          <ArrowDown className="h-4 w-4 animate-bounce" />
-        </a>
       </div>
     </section>
   );

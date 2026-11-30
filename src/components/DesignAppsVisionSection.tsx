@@ -89,17 +89,17 @@ const FUTURE_USES = [
   {
     num: '01',
     title: 'Educational Demonstration',
-    body: 'Schools, colleges, and science laboratories can use the system to demonstrate photosynthesis, CO₂ utilisation, and oxygen release in real time.',
+    body: 'Schools, colleges, and science laboratories can demonstrate photosynthesis, CO₂ utilisation, and oxygen release.',
   },
   {
     num: '02',
     title: 'Environmental Research',
-    body: 'The prototype helps students and researchers observe microalgae growth rates under varying light and circulation conditions.',
+    body: 'Helps students and researchers observe microalgae growth rates under varying light and circulation conditions.',
   },
   {
     num: '03',
     title: 'Algae Biomass Collection',
-    body: 'The secondary collection tank enables easy culture sampling for observation, density measurement, and biomass research.',
+    body: 'The secondary collection tank enables easy culture sampling for observation, density measurement, and research.',
   },
   {
     num: '04',
@@ -109,51 +109,48 @@ const FUTURE_USES = [
   {
     num: '05',
     title: 'Future Urban Integration',
-    body: 'With further engineering, structural scaling, and safety testing, larger panels could be explored for building facades and urban infrastructure.',
+    body: 'With further engineering, structural scaling, and safety testing, larger panels could be explored for building facades.',
   },
   {
     num: '06',
     title: 'Future Development Roadmap',
-    body: 'Planned avenues include solar-powered operation, automated nutrient dosing, advanced sensor calibration, improved reactor geometry, and remote monitoring.',
+    body: 'Planned avenues include solar-powered operation, automated nutrient dosing, advanced sensors, and remote monitoring.',
   },
 ];
 
-export default function DesignAppsVisionSection() {
+export function DesignDifferentiatorsAndApps() {
   return (
     <>
       {/* SECTION 11: WHY IS OUR DESIGN DIFFERENT? */}
-      <section
-        id="differentiators"
-        className="border-b border-[#143326] bg-[#050B09] py-20 sm:py-24"
-      >
+      <section className="border-b border-[#DCE5E0] bg-[#F8FAF9] py-10 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wider text-[#39FF88]">
+            <p className="text-xs font-semibold tracking-wider text-[#059669]">
               09 · Engineering Distinction
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4FFF8] sm:text-4xl">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0A0F0D] sm:text-4xl">
               Small Footprint. Big Scientific Potential.
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DIFFERENTIATORS.map((item) => {
               const Icon = item.icon;
               return (
                 <article
                   key={item.index}
-                  className="rounded-xl border border-[#163628] bg-[#08130F] p-6 transition-colors hover:border-[#39FF88]/45"
+                  className="rounded-2xl border border-[#DCE5E0] bg-white p-5 transition-colors hover:border-[#0A0F0D]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#39FF88]">
+                    <span className="font-mono text-xs font-bold text-[#059669]">
                       {item.index}
                     </span>
-                    <Icon className="h-5 w-5 text-[#A0B3A8]" />
+                    <Icon className="h-5 w-5 text-[#0A0F0D]" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#F4FFF8]">
+                  <h3 className="mt-3 font-display text-lg font-bold text-[#0A0F0D]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A0B3A8]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#3D4F46]">
                     {item.body}
                   </p>
                 </article>
@@ -164,31 +161,28 @@ export default function DesignAppsVisionSection() {
       </section>
 
       {/* SECTION 12: REAL-WORLD APPLICATIONS */}
-      <section
-        id="applications"
-        className="border-b border-[#143326] bg-[#07100D] py-20 sm:py-24"
-      >
+      <section className="border-b border-[#DCE5E0] bg-white py-10 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium tracking-wider text-[#39FF88]">
+              <p className="text-xs font-semibold tracking-wider text-[#059669]">
                 10 · Potential Deployment Contexts
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4FFF8] sm:text-4xl">
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0A0F0D] sm:text-4xl">
                 Where Can This Technology Be Used?
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm leading-relaxed text-[#A0B3A8]">
+              <p className="text-sm leading-relaxed text-[#3D4F46]">
                 These represent potential future applications of photobioreactor
-                panel concepts and would require further engineering, testing,
-                and validation prior to large-scale deployment.
+                panel concepts and require further engineering, testing, and
+                validation prior to large-scale deployment.
               </p>
             </div>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-xl border border-[#163628] bg-[#050B09]">
-            <div className="relative aspect-[16/7] min-h-[220px] w-full overflow-hidden">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#DCE5E0] bg-[#0A0F0D]">
+            <div className="relative aspect-[16/7] min-h-[200px] w-full overflow-hidden">
               <img
                 src="/src/assets/images/urban_green_facade_1794930827733.jpg"
                 alt="Conceptual architectural visualization of a modern building integrated with vertical green microalgae photobioreactor facade panels"
@@ -196,48 +190,46 @@ export default function DesignAppsVisionSection() {
                 className="animate-ken-burns h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050B09] via-[#050B09]/45 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-6">
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-6">
                 <div>
                   <p className="font-mono text-xs text-[#39FF88]">
                     Conceptual Architectural Visualization
                   </p>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-[#F4FFF8] sm:text-2xl">
+                  <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
                     Bio-Integrated Building Facade Concept
                   </h3>
                 </div>
-                <p className="max-w-md text-xs text-[#A0B3A8]">
-                  Illustrates a long-term architectural vision; requires
-                  structural, thermal, and biological scaling validation beyond
-                  the current 13 cm prototype.
+                <p className="max-w-md text-xs text-[#C2D4CB]">
+                  Long-term architectural vision requiring structural, thermal,
+                  and biological validation beyond the 13 cm prototype.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {APPLICATIONS.map((app, idx) => {
               const Icon = app.icon;
               return (
                 <article
                   key={app.title}
-                  className="group overflow-hidden rounded-xl border border-[#163628] bg-[#050B09]"
+                  className="group overflow-hidden rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9]"
                 >
-                  {/* Custom Minimalist Architectural Vector Header */}
-                  <div className="relative flex h-32 items-center justify-between overflow-hidden border-b border-[#143326] bg-gradient-to-br from-[#09251B]/70 to-[#050B09] px-6">
+                  <div className="flex items-center justify-between border-b border-[#DCE5E0] bg-white px-5 py-4">
                     <div>
-                      <span className="font-mono text-[11px] text-[#39FF88]">
+                      <span className="font-mono text-[11px] font-bold text-[#059669]">
                         Potential Use · 0{idx + 1}
                       </span>
-                      <h3 className="mt-1 font-display text-lg font-semibold text-[#F4FFF8]">
+                      <h3 className="mt-0.5 font-display text-base font-bold text-[#0A0F0D]">
                         {app.title}
                       </h3>
                     </div>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#1E4735] bg-[#08130F] text-[#39FF88] transition-transform duration-200 group-hover:scale-105">
-                      <Icon className="h-6 w-6" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE5E0] bg-[#0A0F0D] text-[#39FF88]">
+                      <Icon className="h-5 w-5" />
                     </div>
                   </div>
                   <div className="p-5">
-                    <p className="text-sm leading-relaxed text-[#A0B3A8]">
+                    <p className="text-sm leading-relaxed text-[#3D4F46]">
                       {app.note}
                     </p>
                   </div>
@@ -247,73 +239,70 @@ export default function DesignAppsVisionSection() {
           </div>
         </div>
       </section>
+    </>
+  );
+}
 
-      {/* SECTION 13: FINAL PROJECT USE AND FUTURE VISION */}
-      <section
-        id="vision"
-        className="border-b border-[#143326] bg-[#050B09] py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <div className="max-w-3xl">
-            <p className="text-xs font-medium tracking-wider text-[#39FF88]">
-              11 · Practical Purpose & Roadmap
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4FFF8] sm:text-4xl">
-              Beyond a Prototype — Towards a Greener Tomorrow
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#A0B3A8] sm:text-base">
-              Our final project demonstrates a compact, vertical microalgae
-              cultivation system that integrates air circulation, water
-              circulation, artificial lighting, and electronic sensor monitoring
-              within an accessible educational and research platform.
-            </p>
-          </div>
+export function FutureVisionSection() {
+  return (
+    <section className="border-b border-[#DCE5E0] bg-white py-10 sm:py-16">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-wider text-[#059669]">
+            11 · Practical Purpose &amp; Roadmap
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0A0F0D] sm:text-4xl">
+            Beyond a Prototype — Towards a Greener Tomorrow
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#3D4F46] sm:text-base">
+            Our final project demonstrates a compact, vertical microalgae
+            cultivation system integrating air circulation, water circulation,
+            artificial lighting, and electronic sensor monitoring.
+          </p>
+        </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {FUTURE_USES.map((item) => (
-              <div
-                key={item.num}
-                className="rounded-xl border border-[#163628] bg-[#08130F] p-6"
-              >
-                <span className="font-mono text-xs font-semibold text-[#39FF88]">
-                  {item.num}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-semibold text-[#F4FFF8]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A0B3A8]">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Scientific Accuracy & Prototype Scope Box */}
-          <div className="mt-10 grid gap-6 rounded-xl border border-[#1B4231] bg-[#08130F] p-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <p className="font-mono text-xs text-[#39FF88]">
-                Scientific Scope & Accuracy
-              </p>
-              <h3 className="mt-2 font-display text-xl font-semibold text-[#F4FFF8]">
-                Demonstrated Prototype vs. Scaled Possibilities
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {FUTURE_USES.map((item) => (
+            <div
+              key={item.num}
+              className="rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-5"
+            >
+              <span className="font-mono text-xs font-bold text-[#059669]">
+                {item.num}
+              </span>
+              <h3 className="mt-2 font-display text-lg font-bold text-[#0A0F0D]">
+                {item.title}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#A0B3A8]">
-                A single benchtop 13 cm prototype demonstrates core biological
-                and electronic principles—it does not eliminate all urban
-                pollution, independently clean an entire city, or produce
-                commercially significant oxygen volumes on its own.
+              <p className="mt-1.5 text-sm leading-relaxed text-[#3D4F46]">
+                {item.body}
               </p>
             </div>
-            <div className="border-t border-[#143326] pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-              <blockquote className="font-display text-lg leading-relaxed font-medium text-[#F4FFF8] sm:text-xl">
-                &ldquo;This project is not just about growing algae. It is about
-                exploring how biology and engineering can work together to
-                rethink our relationship with the urban environment.&rdquo;
-              </blockquote>
-            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-6 rounded-2xl border border-[#0A0F0D] bg-[#0A0F0D] p-6 text-white lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs text-[#39FF88]">
+              Scientific Scope &amp; Accuracy
+            </p>
+            <h3 className="mt-2 font-display text-xl font-bold text-white">
+              Demonstrated Prototype vs. Scaled Possibilities
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#C2D4CB]">
+              A single benchtop 13 cm prototype demonstrates core biological and
+              electronic principles—it does not eliminate all urban pollution or
+              independently clean an entire city on its own.
+            </p>
+          </div>
+          <div className="border-t border-[#1E2E27] pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <blockquote className="font-display text-lg leading-relaxed font-semibold text-white sm:text-xl">
+              &ldquo;This project is not just about growing algae. It is about
+              exploring how biology and engineering can work together to rethink
+              our relationship with the urban environment.&rdquo;
+            </blockquote>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

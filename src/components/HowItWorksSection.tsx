@@ -143,18 +143,18 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="border-b border-[#143326] bg-[#07100D] py-20 sm:py-24"
+      className="border-b border-[#DCE5E0] bg-white py-10 sm:py-16"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wider text-[#39FF88]">
+            <p className="text-xs font-semibold tracking-wider text-[#059669]">
               04 · Prototype Architecture
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4FFF8] sm:text-4xl">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0A0F0D] sm:text-4xl">
               From CO₂-Rich Air to Algae Biomass
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#A0B3A8] sm:text-base">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#3D4F46] sm:text-base">
               Built directly around the physical Algae Green Panel prototype
               geometry: dual-wall ventilation fans, top LED array, submerged
               diffuser, external water motor, collection tank, and integrated
@@ -165,17 +165,17 @@ export default function HowItWorksSection() {
           <div
             role="tablist"
             aria-label="Diagram view mode"
-            className="flex items-center gap-1 rounded-lg border border-[#163628] bg-[#050B09] p-1"
+            className="flex items-center gap-1 rounded-xl border border-[#DCE5E0] bg-[#F8FAF9] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={viewMode === 'schematic'}
               onClick={() => setViewMode('schematic')}
-              className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 viewMode === 'schematic'
-                  ? 'bg-[#39FF88] text-[#050B09]'
-                  : 'text-[#A0B3A8] hover:text-[#F4FFF8]'
+                  ? 'bg-[#0A0F0D] text-white'
+                  : 'text-[#3D4F46] hover:text-[#0A0F0D]'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -186,10 +186,10 @@ export default function HowItWorksSection() {
               role="tab"
               aria-selected={viewMode === 'reference'}
               onClick={() => setViewMode('reference')}
-              className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 viewMode === 'reference'
-                  ? 'bg-[#39FF88] text-[#050B09]'
-                  : 'text-[#A0B3A8] hover:text-[#F4FFF8]'
+                  ? 'bg-[#0A0F0D] text-white'
+                  : 'text-[#3D4F46] hover:text-[#0A0F0D]'
               }`}
             >
               <Eye className="h-3.5 w-3.5" />
@@ -199,25 +199,25 @@ export default function HowItWorksSection() {
         </div>
 
         {/* Animated 5-Stage Process Strip */}
-        <div className="mt-10 rounded-xl border border-[#163628] bg-[#050B09] p-4 sm:p-5">
-          <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
+        <div className="mt-6 rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-3.5 sm:p-4">
+          <div className="flex flex-col items-center justify-between gap-2.5 md:flex-row">
             {PROCESS_STEPS.map((item, idx) => (
               <div
                 key={item.step}
-                className="flex w-full flex-col items-center gap-3 md:w-auto md:flex-row"
+                className="flex w-full flex-col items-center gap-2.5 md:w-auto md:flex-row"
               >
-                <div className="flex w-full items-center justify-between rounded-lg border border-[#1A3E2E] bg-[#08130F] px-4 py-3 md:w-auto md:justify-start md:gap-3">
-                  <span className="font-mono text-xs font-semibold text-[#39FF88]">
+                <div className="flex w-full items-center justify-between rounded-xl border border-[#DCE5E0] bg-white px-3.5 py-2.5 md:w-auto md:justify-start md:gap-2.5">
+                  <span className="font-mono text-xs font-bold text-[#059669]">
                     {item.step}
                   </span>
-                  <span className="text-xs font-semibold text-[#F4FFF8] sm:text-sm whitespace-nowrap">
+                  <span className="text-xs font-bold text-[#0A0F0D] sm:text-sm whitespace-nowrap">
                     {item.label}
                   </span>
                 </div>
                 {idx < PROCESS_STEPS.length - 1 && (
                   <>
-                    <ArrowRight className="hidden h-4 w-4 shrink-0 text-[#39FF88] md:block" />
-                    <ArrowDown className="h-4 w-4 shrink-0 text-[#39FF88] md:hidden" />
+                    <ArrowRight className="hidden h-4 w-4 shrink-0 text-[#059669] md:block" />
+                    <ArrowDown className="h-4 w-4 shrink-0 text-[#059669] md:hidden" />
                   </>
                 )}
               </div>
@@ -226,22 +226,22 @@ export default function HowItWorksSection() {
         </div>
 
         {/* Main Interactive Technical Diagram + Inspection Sidebar */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-stretch">
-          <div className="rounded-xl border border-[#163628] bg-[#050B09] p-4 sm:p-6 lg:col-span-8">
+        <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          <div className="rounded-2xl border border-[#DCE5E0] bg-[#0A0F0D] p-4 text-white sm:p-6 lg:col-span-8">
             {viewMode === 'schematic' ? (
               <div>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-xs text-[#A0B3A8]">
-                    Hover or click any module to inspect · Click the red rocker switch to toggle power
+                  <p className="text-xs text-[#C2D4CB]">
+                    Tap any module to inspect · Tap the red rocker switch to toggle power
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setGuidedTour((g) => !g)}
-                      className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap ${
+                      className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors whitespace-nowrap ${
                         guidedTour
                           ? 'border-[#39FF88] bg-[#39FF88] text-[#050B09]'
-                          : 'border-[#1E4735] bg-[#08130F] text-[#F4FFF8] hover:border-[#39FF88]/60'
+                          : 'border-[#1E4735] bg-[#08130F] text-white hover:border-[#39FF88]'
                       }`}
                     >
                       {guidedTour ? (
@@ -260,14 +260,14 @@ export default function HowItWorksSection() {
                     <button
                       type="button"
                       onClick={() => setSystemOn((s) => !s)}
-                      className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap ${
+                      className={`inline-flex min-h-[36px] items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors whitespace-nowrap ${
                         systemOn
                           ? 'border-[#39FF88]/60 bg-[#09251B] text-[#39FF88]'
-                          : 'border-[#2D453B] bg-[#08130F] text-[#A0B3A8]'
+                          : 'border-[#2D453B] bg-[#08130F] text-[#C2D4CB]'
                       }`}
                     >
                       <Power className="h-3.5 w-3.5" />
-                      <span>{systemOn ? 'Prototype Power: ON' : 'Prototype Power: OFF'}</span>
+                      <span>{systemOn ? 'Power: ON' : 'Power: OFF'}</span>
                     </button>
                   </div>
                 </div>
@@ -817,40 +817,40 @@ export default function HowItWorksSection() {
           </div>
 
           {/* Right Inspection Panel */}
-          <div className="flex flex-col justify-between rounded-xl border border-[#163628] bg-[#050B09] p-6 lg:col-span-4">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-5 sm:p-6 lg:col-span-4">
             <div>
-              <p className="font-mono text-xs text-[#39FF88]">
+              <p className="font-mono text-xs font-bold text-[#059669]">
                 Component Inspector
               </p>
-              <h3 className="mt-2 font-display text-2xl font-semibold text-[#F4FFF8]">
+              <h3 className="mt-1.5 font-display text-2xl font-bold text-[#0A0F0D]">
                 {activeSpec.name}
               </h3>
-              <p className="mt-1 text-xs text-[#A0B3A8]">
+              <p className="mt-1 text-xs font-medium text-[#52655C]">
                 {activeSpec.subsystem}
               </p>
 
-              <div className="mt-6 space-y-4 border-t border-[#143326] pt-5">
+              <div className="mt-5 space-y-4 border-t border-[#DCE5E0] pt-4">
                 <div>
-                  <p className="text-xs font-semibold text-[#F4FFF8]">
+                  <p className="text-xs font-bold text-[#0A0F0D]">
                     Functional Role
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#A0B3A8]">
+                  <p className="mt-1 text-sm leading-relaxed text-[#3D4F46]">
                     {activeSpec.summary}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#F4FFF8]">
+                  <p className="text-xs font-bold text-[#0A0F0D]">
                     Engineering Principle
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#A0B3A8]">
+                  <p className="mt-1 text-sm leading-relaxed text-[#3D4F46]">
                     {activeSpec.principle}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 border-t border-[#143326] pt-5">
-              <p className="mb-3 text-xs font-medium text-[#A0B3A8]">
+            <div className="mt-5 border-t border-[#DCE5E0] pt-4">
+              <p className="mb-2.5 text-xs font-bold text-[#0A0F0D]">
                 Quick Component Selector
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -862,10 +862,10 @@ export default function HowItWorksSection() {
                       setSelectedId(spec.id);
                       setViewMode('schematic');
                     }}
-                    className={`rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                    className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                       selectedId === spec.id
-                        ? 'bg-[#39FF88] font-semibold text-[#050B09]'
-                        : 'border border-[#183A2B] bg-[#08130F] text-[#A0B3A8] hover:text-[#F4FFF8]'
+                        ? 'bg-[#0A0F0D] font-bold text-[#39FF88]'
+                        : 'border border-[#DCE5E0] bg-white text-[#3D4F46] hover:border-[#0A0F0D] hover:text-[#0A0F0D]'
                     }`}
                   >
                     {spec.name.split(' (')[0]}

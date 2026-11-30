@@ -1,11 +1,5 @@
 import { useState } from 'react';
-import {
-  Sliders,
-  Sun,
-  TrendingUp,
-  Wrench,
-  CheckCircle2,
-} from 'lucide-react';
+import { Sliders, Sun, TrendingUp, Wrench, CheckCircle2 } from 'lucide-react';
 import {
   Line,
   LineChart,
@@ -26,7 +20,7 @@ const SPECTRUMS = [
     color: '#E9FFF2',
     beamColor: 'rgba(233, 255, 242, 0.3)',
     absorption: 'Balanced Broad Absorption',
-    note: 'Matches the prototype top LED bar—provides balanced blue and red photons while allowing easy visual observation of culture density.',
+    note: 'Matches the prototype top LED bar—provides balanced blue and red photons while allowing clear observation of culture density.',
   },
   {
     id: 'blue',
@@ -58,13 +52,13 @@ const SPECTRUMS = [
 ];
 
 const GROWTH_CURVE_DATA = [
-  { day: 'Day 1', density: 12, phase: 'Lag Phase' },
-  { day: 'Day 2', density: 18, phase: 'Lag Phase' },
-  { day: 'Day 4', density: 42, phase: 'Exponential Phase' },
-  { day: 'Day 6', density: 74, phase: 'Exponential Phase' },
-  { day: 'Day 8', density: 90, phase: 'Linear Growth' },
-  { day: 'Day 10', density: 96, phase: 'Stationary Harvest' },
-  { day: 'Day 12', density: 95, phase: 'Stationary Harvest' },
+  { day: 'Day 1', density: 12 },
+  { day: 'Day 2', density: 18 },
+  { day: 'Day 4', density: 42 },
+  { day: 'Day 6', density: 74 },
+  { day: 'Day 8', density: 90 },
+  { day: 'Day 10', density: 96 },
+  { day: 'Day 12', density: 95 },
 ];
 
 const GROWTH_PHASES = [
@@ -145,15 +139,11 @@ export default function InteractiveLabHub() {
   const [activeTab, setActiveTab] = useState<LabTab>('spectrum');
   const [spectrum, setSpectrum] = useState(SPECTRUMS[0]);
 
-  // Conceptual scaling state
   const [panelCount, setPanelCount] = useState(4);
   const [lightHours, setLightHours] = useState(12);
   const [mixingMode, setMixingMode] = useState<'low' | 'medium' | 'high'>('medium');
 
-  // Growth phase state
   const [selectedPhase, setSelectedPhase] = useState(GROWTH_PHASES[1]);
-
-  // Diagnostics state
   const [selectedDiag, setSelectedDiag] = useState(DIAGNOSTIC_SCENARIOS[0]);
 
   const mixingFactor = mixingMode === 'low' ? 0.72 : mixingMode === 'medium' ? 1.0 : 1.24;
@@ -164,37 +154,31 @@ export default function InteractiveLabHub() {
   const mixingUniformity = mixingMode === 'low' ? 64 : mixingMode === 'medium' ? 86 : 96;
 
   return (
-    <section
-      id="interactive-lab"
-      className="border-b border-[#143326] bg-[#050B09] py-20 sm:py-24"
-    >
+    <section className="border-b border-[#DCE5E0] bg-white py-10 sm:py-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wider text-[#39FF88]">
-              09 · Interactive Bio-Engineering Workbench
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4FFF8] sm:text-4xl">
-              Explore, Tune &amp; Simulate the System
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#A0B3A8] sm:text-base">
-              Four hands-on tools to understand light absorption, conceptual
-              module scaling, algae growth cycles, and prototype troubleshooting.
-            </p>
-          </div>
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold tracking-wider text-[#059669]">
+            09 · Interactive Bio-Engineering Workbench
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0A0F0D] sm:text-4xl">
+            Explore, Tune &amp; Simulate the System
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#3D4F46] sm:text-base">
+            Four hands-on tools to understand light absorption, conceptual
+            scaling, growth cycles, and troubleshooting.
+          </p>
         </div>
 
-        {/* Segmented Tab Switcher */}
         <div
           role="tablist"
           aria-label="Interactive engineering tools"
-          className="mt-8 grid grid-cols-2 gap-2 rounded-xl border border-[#163628] bg-[#08130F] p-1.5 sm:grid-cols-4"
+          className="mt-6 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-1.5 sm:grid-cols-4"
         >
           {[
-            { id: 'spectrum', label: 'Light Spectrum Tuner', icon: Sun },
-            { id: 'scaling', label: 'Scaling Simulator', icon: Sliders },
-            { id: 'growth', label: 'Growth Phase Curve', icon: TrendingUp },
-            { id: 'diagnostics', label: 'Diagnostic Tester', icon: Wrench },
+            { id: 'spectrum', label: 'Light Spectrum', icon: Sun },
+            { id: 'scaling', label: 'Scaling Sim', icon: Sliders },
+            { id: 'growth', label: 'Growth Curve', icon: TrendingUp },
+            { id: 'diagnostics', label: 'Diagnostics', icon: Wrench },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -205,52 +189,50 @@ export default function InteractiveLabHub() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id as LabTab)}
-                className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#39FF88] text-[#050B09]'
-                    : 'text-[#A0B3A8] hover:bg-[#09251B]/60 hover:text-[#F4FFF8]'
+                    ? 'bg-[#0A0F0D] text-white'
+                    : 'text-[#3D4F46] hover:bg-white hover:text-[#0A0F0D]'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#39FF88]' : ''}`} />
                 <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Tab Workspace */}
-        <div className="mt-6 rounded-xl border border-[#163628] bg-[#08130F] p-5 sm:p-8">
-          {/* TAB 1: LIGHT SPECTRUM TUNER */}
+        <div className="mt-5 rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-4 sm:p-6">
           {activeTab === 'spectrum' && (
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
-                <p className="font-mono text-xs text-[#39FF88]">
+                <p className="font-mono text-xs font-bold text-[#059669]">
                   Photosynthetic Wavelength Explorer
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-[#F4FFF8]">
+                <h3 className="mt-1.5 font-display text-xl font-bold text-[#0A0F0D] sm:text-2xl">
                   {spectrum.name}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-[#A0B3A8]">
+                <p className="mt-1 font-mono text-xs text-[#52655C]">
                   Band: {spectrum.wavelength} · {spectrum.absorption}
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#A0B3A8]">
+                <p className="mt-3 text-sm leading-relaxed text-[#3D4F46]">
                   {spectrum.note}
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-2.5">
+                <div className="mt-5 grid grid-cols-2 gap-2">
                   {SPECTRUMS.map((sp) => (
                     <button
                       key={sp.id}
                       type="button"
                       onClick={() => setSpectrum(sp)}
-                      className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-xs font-medium transition-colors ${
+                      className={`flex min-h-[44px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
                         spectrum.id === sp.id
-                          ? 'border-[#39FF88] bg-[#09251B] text-[#F4FFF8]'
-                          : 'border-[#163628] bg-[#050B09] text-[#A0B3A8] hover:text-[#F4FFF8]'
+                          ? 'border-[#0A0F0D] bg-[#0A0F0D] text-white'
+                          : 'border-[#DCE5E0] bg-white text-[#0A0F0D] hover:border-[#0A0F0D]'
                       }`}
                     >
                       <span
-                        className="h-3 w-3 shrink-0 rounded-full"
+                        className="h-3 w-3 shrink-0 rounded-full border border-black/20"
                         style={{ backgroundColor: sp.color }}
                       />
                       <span className="truncate">{sp.name}</span>
@@ -259,30 +241,20 @@ export default function InteractiveLabHub() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#163628] bg-[#050B09] p-5 lg:col-span-6">
+              <div className="rounded-xl border border-[#DCE5E0] bg-[#0A0F0D] p-4 lg:col-span-6">
                 <svg
-                  viewBox="0 0 420 260"
+                  viewBox="0 0 420 250"
                   className="h-auto w-full"
                   role="img"
                   aria-label="Photobioreactor light wavelength penetration visualization"
                 >
-                  <rect
-                    x="60"
-                    y="24"
-                    width="300"
-                    height="12"
-                    rx="3"
-                    fill={spectrum.color}
-                  />
-                  <polygon
-                    points="70,36 350,36 370,224 50,224"
-                    fill={spectrum.beamColor}
-                  />
+                  <rect x="60" y="20" width="300" height="12" rx="3" fill={spectrum.color} />
+                  <polygon points="70,32 350,32 370,218 50,218" fill={spectrum.beamColor} />
                   <rect
                     x="50"
-                    y="62"
+                    y="58"
                     width="320"
-                    height="168"
+                    height="164"
                     rx="6"
                     fill="#083A22"
                     fillOpacity="0.65"
@@ -293,7 +265,7 @@ export default function InteractiveLabHub() {
                     <circle
                       key={idx}
                       cx={cx}
-                      cy={138 + (idx % 2) * 28}
+                      cy={132 + (idx % 2) * 28}
                       r="16"
                       fill="#0E5A35"
                       stroke={spectrum.color}
@@ -302,9 +274,9 @@ export default function InteractiveLabHub() {
                   ))}
                   <text
                     x="210"
-                    y="248"
+                    y="242"
                     textAnchor="middle"
-                    fill="#A0B3A8"
+                    fill="#C2D4CB"
                     fontSize="11"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -315,30 +287,26 @@ export default function InteractiveLabHub() {
             </div>
           )}
 
-          {/* TAB 2: CONCEPTUAL SCALING SIMULATOR */}
           {activeTab === 'scaling' && (
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="space-y-5 lg:col-span-6">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="space-y-4 lg:col-span-6">
                 <div>
-                  <p className="font-mono text-xs text-[#39FF88]">
+                  <p className="font-mono text-xs font-bold text-[#059669]">
                     Conceptual Scaling Model · Educational Estimate
                   </p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-[#F4FFF8]">
+                  <h3 className="mt-1.5 font-display text-xl font-bold text-[#0A0F0D] sm:text-2xl">
                     Multi-Panel Architecture Sandbox
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#A0B3A8]">
-                    Adjust array size, lighting schedule, and fluid mixing to
-                    explore relative scaling behavior. Values represent
-                    illustrative dimensionless indices, not physical lab outputs.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#3D4F46]">
+                    Explore relative scaling behavior. Values represent
+                    illustrative dimensionless indices, not measured outputs.
                   </p>
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs">
-                    <label htmlFor="panel-count-slider" className="text-[#F4FFF8]">
-                      Number of Modular Panels
-                    </label>
-                    <span className="font-mono text-[#39FF88] tabular-nums">
+                  <div className="flex justify-between text-xs font-semibold text-[#0A0F0D]">
+                    <label htmlFor="panel-count-slider">Modular Panels</label>
+                    <span className="font-mono text-[#059669] tabular-nums">
                       {panelCount} Panels
                     </span>
                   </div>
@@ -349,16 +317,14 @@ export default function InteractiveLabHub() {
                     max={12}
                     value={panelCount}
                     onChange={(e) => setPanelCount(Number(e.target.value))}
-                    className="mt-2 h-2 w-full cursor-pointer accent-[#39FF88]"
+                    className="mt-2 h-2 w-full cursor-pointer accent-[#059669]"
                   />
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs">
-                    <label htmlFor="light-hours-slider" className="text-[#F4FFF8]">
-                      Daily Illumination Cycle
-                    </label>
-                    <span className="font-mono text-[#39FF88] tabular-nums">
+                  <div className="flex justify-between text-xs font-semibold text-[#0A0F0D]">
+                    <label htmlFor="light-hours-slider">Illumination Cycle</label>
+                    <span className="font-mono text-[#059669] tabular-nums">
                       {lightHours} hrs/day
                     </span>
                   </div>
@@ -369,22 +335,24 @@ export default function InteractiveLabHub() {
                     max={16}
                     value={lightHours}
                     onChange={(e) => setLightHours(Number(e.target.value))}
-                    className="mt-2 h-2 w-full cursor-pointer accent-[#39FF88]"
+                    className="mt-2 h-2 w-full cursor-pointer accent-[#059669]"
                   />
                 </div>
 
                 <div>
-                  <p className="text-xs text-[#F4FFF8]">Circulation Mixing Rate</p>
+                  <p className="text-xs font-semibold text-[#0A0F0D]">
+                    Circulation Mixing Rate
+                  </p>
                   <div className="mt-2 flex gap-2">
                     {(['low', 'medium', 'high'] as const).map((lvl) => (
                       <button
                         key={lvl}
                         type="button"
                         onClick={() => setMixingMode(lvl)}
-                        className={`flex-1 rounded-lg border py-2 text-xs font-medium capitalize transition-colors ${
+                        className={`min-h-[40px] flex-1 rounded-xl border text-xs font-bold capitalize transition-colors ${
                           mixingMode === lvl
-                            ? 'border-[#39FF88] bg-[#09251B] text-[#39FF88]'
-                            : 'border-[#163628] bg-[#050B09] text-[#A0B3A8]'
+                            ? 'border-[#0A0F0D] bg-[#0A0F0D] text-[#39FF88]'
+                            : 'border-[#DCE5E0] bg-white text-[#3D4F46]'
                         }`}
                       >
                         {lvl}
@@ -394,55 +362,60 @@ export default function InteractiveLabHub() {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-3 lg:col-span-6">
-                <div className="rounded-xl border border-[#163628] bg-[#050B09] p-5">
-                  <p className="text-xs text-[#A0B3A8]">Relative CO₂ Uptake Index</p>
-                  <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#39FF88]">
+              <div className="grid gap-3 sm:grid-cols-3 lg:col-span-6">
+                <div className="rounded-2xl border border-[#DCE5E0] bg-white p-5">
+                  <p className="text-xs font-medium text-[#52655C]">
+                    Relative CO₂ Uptake Index
+                  </p>
+                  <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#059669]">
                     {conceptualUptakeIndex}
                   </p>
-                  <p className="mt-2 text-[11px] text-[#A0B3A8]">
+                  <p className="mt-1 text-[11px] text-[#52655C]">
                     Conceptual Index Units
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#163628] bg-[#050B09] p-5">
-                  <p className="text-xs text-[#A0B3A8]">Relative O₂ Output Index</p>
-                  <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#F4FFF8]">
+                <div className="rounded-2xl border border-[#DCE5E0] bg-white p-5">
+                  <p className="text-xs font-medium text-[#52655C]">
+                    Relative O₂ Output Index
+                  </p>
+                  <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#0A0F0D]">
                     {conceptualO2Index}
                   </p>
-                  <p className="mt-2 text-[11px] text-[#A0B3A8]">
+                  <p className="mt-1 text-[11px] text-[#52655C]">
                     Conceptual Index Units
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#163628] bg-[#050B09] p-5">
-                  <p className="text-xs text-[#A0B3A8]">Mixing Uniformity</p>
-                  <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#38BDF8]">
+                <div className="rounded-2xl border border-[#DCE5E0] bg-white p-5">
+                  <p className="text-xs font-medium text-[#52655C]">
+                    Mixing Uniformity
+                  </p>
+                  <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#0284C7]">
                     {mixingUniformity}%
                   </p>
-                  <p className="mt-2 text-[11px] text-[#A0B3A8]">
-                    Simulated Suspension Score
+                  <p className="mt-1 text-[11px] text-[#52655C]">
+                    Simulated Suspension
                   </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 3: CULTURE GROWTH PHASE EXPLORER */}
           {activeTab === 'growth' && (
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <p className="mb-3 font-mono text-xs text-[#39FF88]">
+                <p className="mb-2.5 font-mono text-xs font-bold text-[#059669]">
                   Conceptual Microalgae Culture Growth Trajectory
                 </p>
-                <div className="h-64 w-full rounded-xl border border-[#163628] bg-[#050B09] p-4">
+                <div className="h-56 w-full rounded-xl border border-[#DCE5E0] bg-[#0A0F0D] p-3 sm:h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={GROWTH_CURVE_DATA}>
-                      <CartesianGrid stroke="#133023" strokeDasharray="3 3" />
-                      <XAxis dataKey="day" stroke="#A0B3A8" fontSize={11} />
-                      <YAxis stroke="#A0B3A8" fontSize={11} width={34} />
+                      <CartesianGrid stroke="#1A2C23" strokeDasharray="3 3" />
+                      <XAxis dataKey="day" stroke="#C2D4CB" fontSize={11} />
+                      <YAxis stroke="#C2D4CB" fontSize={11} width={34} />
                       <Tooltip
                         contentStyle={{
                           backgroundColor: '#050B09',
-                          border: '1px solid #1E4735',
+                          border: '1px solid #2B5743',
                           borderRadius: '8px',
                           fontSize: '12px',
                           color: '#F4FFF8',
@@ -468,21 +441,21 @@ export default function InteractiveLabHub() {
                       key={phase.id}
                       type="button"
                       onClick={() => setSelectedPhase(phase)}
-                      className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                         selectedPhase.id === phase.id
-                          ? 'bg-[#39FF88] text-[#050B09]'
-                          : 'border border-[#163628] bg-[#050B09] text-[#A0B3A8] hover:text-[#F4FFF8]'
+                          ? 'bg-[#0A0F0D] text-[#39FF88]'
+                          : 'border border-[#DCE5E0] bg-white text-[#3D4F46] hover:text-[#0A0F0D]'
                       }`}
                     >
                       {phase.id}
                     </button>
                   ))}
                 </div>
-                <div className="rounded-xl border border-[#163628] bg-[#050B09] p-5">
-                  <h3 className="font-display text-lg font-semibold text-[#F4FFF8]">
+                <div className="rounded-xl border border-[#DCE5E0] bg-white p-5">
+                  <h3 className="font-display text-lg font-bold text-[#0A0F0D]">
                     {selectedPhase.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A0B3A8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3D4F46]">
                     {selectedPhase.summary}
                   </p>
                 </div>
@@ -490,50 +463,49 @@ export default function InteractiveLabHub() {
             </div>
           )}
 
-          {/* TAB 4: PROTOTYPE DIAGNOSTIC TESTER */}
           {activeTab === 'diagnostics' && (
-            <div className="grid gap-8 lg:grid-cols-12">
-              <div className="space-y-2.5 lg:col-span-5">
-                <p className="mb-2 font-mono text-xs text-[#39FF88]">
-                  Select Observed Prototype Symptom
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-5">
+                <p className="mb-1.5 font-mono text-xs font-bold text-[#059669]">
+                  Select Observed Symptom
                 </p>
                 {DIAGNOSTIC_SCENARIOS.map((diag) => (
                   <button
                     key={diag.id}
                     type="button"
                     onClick={() => setSelectedDiag(diag)}
-                    className={`flex w-full items-center justify-between rounded-lg border px-4 py-3 text-left text-xs font-medium transition-colors ${
+                    className={`flex min-h-[44px] w-full items-center justify-between rounded-xl border px-4 py-2.5 text-left text-xs font-semibold transition-colors ${
                       selectedDiag.id === diag.id
-                        ? 'border-[#39FF88] bg-[#09251B] text-[#F4FFF8]'
-                        : 'border-[#163628] bg-[#050B09] text-[#A0B3A8] hover:text-[#F4FFF8]'
+                        ? 'border-[#0A0F0D] bg-[#0A0F0D] text-white'
+                        : 'border-[#DCE5E0] bg-white text-[#0A0F0D] hover:border-[#0A0F0D]'
                     }`}
                   >
                     <span>{diag.symptom}</span>
-                    <span className="font-mono text-[11px] text-[#39FF88]">
+                    <span className="font-mono text-[11px] text-[#059669]">
                       Inspect
                     </span>
                   </button>
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#163628] bg-[#050B09] p-6 lg:col-span-7">
-                <p className="font-mono text-xs text-[#39FF88]">
-                  Affected Subsystem: {selectedDiag.subsystem}
+              <div className="rounded-xl border border-[#DCE5E0] bg-white p-5 sm:p-6 lg:col-span-7">
+                <p className="font-mono text-xs font-bold text-[#059669]">
+                  Subsystem: {selectedDiag.subsystem}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#F4FFF8]">
+                <h3 className="mt-1.5 font-display text-xl font-bold text-[#0A0F0D]">
                   {selectedDiag.symptom}
                 </h3>
-                <p className="mt-2 text-sm text-[#A0B3A8]">
-                  <span className="font-semibold text-[#F4FFF8]">Likely Cause: </span>
+                <p className="mt-2 text-sm text-[#3D4F46]">
+                  <span className="font-bold text-[#0A0F0D]">Likely Cause: </span>
                   {selectedDiag.cause}
                 </p>
-                <div className="mt-5 space-y-2.5 border-t border-[#143326] pt-4">
-                  <p className="text-xs font-semibold text-[#F4FFF8]">
-                    Recommended Bench Verification Steps:
+                <div className="mt-4 space-y-2 border-t border-[#EBF0ED] pt-4">
+                  <p className="text-xs font-bold text-[#0A0F0D]">
+                    Verification Steps:
                   </p>
                   {selectedDiag.action.map((step, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-xs text-[#A0B3A8]">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#39FF88]" />
+                    <div key={idx} className="flex items-start gap-2.5 text-xs text-[#3D4F46]">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
                       <span>{step}</span>
                     </div>
                   ))}
